@@ -5,8 +5,8 @@ public class Solution {
         for(int i = 0; i < nums.Length;i++){
             int dif = target - nums[i];
 
-            if(res.ContainsKey(dif)){
-                return new int[]{res[dif],i};
+            if(res.TryGetValue(dif,out int index)){
+                return new int[]{index,i};
             } 
             res[nums[i]] = i;
         }
