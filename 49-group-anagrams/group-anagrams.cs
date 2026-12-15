@@ -1,21 +1,21 @@
 public class Solution {
     public IList<IList<string>> GroupAnagrams(string[] strs) {
-        
-        Dictionary<string,List<string>> map = new();
-        for(int i = 0; i< strs.Length; i++){
-            int[] asci = new int[26];
-            foreach(var ch in strs[i]){
-                asci[ch - 'a']++;
-            }
-            var s_key = string.Join(',',asci);
+        Dictionary<string,List<string>> res = new();
 
-            if(map.ContainsKey(s_key)){
-                map[s_key].Add(strs[i]);
-            } 
+        foreach(var str in strs){
+            int[] cha = new int[26];
+            foreach(char ch in str){
+                cha[ch - 'a']++;
+            }
+            string cha_str = string.Join(",",cha);
+            if(res.ContainsKey(cha_str)){
+                res[cha_str].Add(str);
+            }
             else{
-                map[s_key] = new List<string>{strs[i]};
+                res[cha_str] = new List<string>{str};
             }
         }
-        return map.Values.ToList<IList<string>>();
+
+        return res.Values.ToList<IList<string>>();
     }
 }
