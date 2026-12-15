@@ -1,6 +1,6 @@
 public class Solution {
     public IList<IList<string>> GroupAnagrams(string[] strs) {
-        Dictionary<string,List<string>> res = new();
+        Dictionary<string,IList<string>> res = new();
 
         foreach(var str in strs){
             int[] cha = new int[26];
@@ -8,14 +8,19 @@ public class Solution {
                 cha[ch - 'a']++;
             }
             string cha_str = string.Join(",",cha);
-            if(res.ContainsKey(cha_str)){
-                res[cha_str].Add(str);
+            if(!res.TryGetValue(cha_str, out var group)){
+                group = new List<string>();
+                res[cha_str] = group;
             }
-            else{
-                res[cha_str] = new List<string>{str};
-            }
+            group.Add(str);
+            // if(res.ContainsKey(cha_str)){
+            //     res[cha_str].Add(str);
+            // }
+            // else{
+            //     res[cha_str] = new List<string>{str};
+            // }
         }
 
-        return res.Values.ToList<IList<string>>();
+        return res.Values.ToList();
     }
 }
