@@ -3,17 +3,16 @@ public class Solution {
         if(s.Length != t.Length){
             return false;
         }
+        int[] res = new int[26];
 
-        int[] s1 = new int[26];
-        for(int i = 0; i< s.Length ; i++){
-            s1[s[i] - 'a']++;
+        foreach(char ch in s){
+            res[ch - 'a']++;
         }
-          for(int i = 0; i< t.Length ; i++){
-            s1[t[i] - 'a']--;
+          foreach(char ch1 in t){
+            res[ch1 - 'a']--;
         }
-
-        foreach(var asci in s1){
-            if(asci > 0){
+        for(int i = 0; i < 26;i++){
+            if(res[i] != 0){
                 return false;
             }
         }
